@@ -4,7 +4,7 @@ import { Reveal } from "./Reveal";
 
 const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/asmitha-m-0a7424380/" },
-  { label: "GitHub", href: "https://github.com/Asmitha-M-2006" },
+  { label: "GitHub", href: "https://github.com/asmithadev" },
   { label: "LeetCode", href: "https://leetcode.com/u/Ashh_2006/" },
   { label: "Email", href: "mailto:asmitha.devstudio@gmail.com" },
 ];

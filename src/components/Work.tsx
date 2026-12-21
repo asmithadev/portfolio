@@ -41,7 +41,7 @@ const projects: Project[] = [
       "Shorter iteration loops and a more legible developer workflow for fabrication learning.",
     stack: ["React", "FastAPI", "MongoDB", "OpenAI"],
     live: "https://fablabcode.vercel.app/",
-    repo: "https://github.com/Asmitha-M-2006",
+    repo: "https://github.com/asmithadev",
     tone: "from-burgundy-3/36 via-burgundy-2/16 to-transparent",
   },
   {
@@ -59,7 +59,7 @@ const projects: Project[] = [
       "Adopted by a full cohort with a cleaner resource flow and maintainable interface architecture.",
     stack: ["Next.js", "Tailwind", "Firebase"],
     live: "https://www.kairo-nstsvyasa.in/",
-    repo: "https://github.com/Asmitha-M-2006",
+    repo: "https://github.com/asmithadev",
     tone: "from-burgundy-2/34 via-burgundy-1/18 to-transparent",
   },
   {
@@ -76,7 +76,7 @@ const projects: Project[] = [
       "A performance-first landing page that can serve as a durable brand and enquiry surface.",
     stack: ["HTML", "CSS", "JavaScript"],
     live: "https://vidhyadhama.vercel.app/index.html",
-    repo: "https://github.com/Asmitha-M-2006",
+    repo: "https://github.com/asmithadev",
     tone: "from-burgundy-1/38 via-burgundy-3/12 to-transparent",
   },
 ];

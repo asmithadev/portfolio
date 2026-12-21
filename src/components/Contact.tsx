@@ -14,8 +14,8 @@ const links = [
   },
   {
     label: "GitHub",
-    href: "https://github.com/Asmitha-M-2006",
-    handle: "@Asmitha-M-2006",
+    href: "https://github.com/asmithadev",
+    handle: "@asmithadev",
   },
   {
     label: "LeetCode",
