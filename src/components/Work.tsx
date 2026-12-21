@@ -227,30 +227,39 @@ function Showreel() {
     return () => observer.disconnect();
   }, []);
 
-  const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+  // React registers wheel listeners as passive, so preventDefault() inside an
+  // onWheel prop is ignored and the page scrolls vertically at the same time.
+  // Attach a native non-passive listener instead.
+  useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
-    // Only hijack when there's horizontal room left to travel and the gesture
-    // is predominantly vertical (trackpad/mouse wheel), so page scroll still
-    // works once the reel is exhausted.
-    const { scrollLeft, scrollWidth, clientWidth } = scroller;
-    const maxScroll = scrollWidth - clientWidth;
-    if (maxScroll <= 0) return;
 
-    const wantsRight = event.deltaY > 0;
-    const atStart = scrollLeft <= 1;
-    const atEnd = scrollLeft >= maxScroll - 1;
-    if ((wantsRight && atEnd) || (!wantsRight && atStart)) return;
+    const handleWheel = (event: WheelEvent) => {
+      // Leave real horizontal gestures (trackpad swipes, shift+wheel) to the browser.
+      if (Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      // Only hijack when there's horizontal room left to travel, so page scroll
+      // still works once the reel is exhausted.
+      const { scrollLeft, scrollWidth, clientWidth } = scroller;
+      const maxScroll = scrollWidth - clientWidth;
+      if (maxScroll <= 0) return;
 
-    event.preventDefault();
-    scroller.scrollLeft += event.deltaY;
-  };
+      const wantsRight = event.deltaY > 0;
+      const atStart = scrollLeft <= 1;
+      const atEnd = scrollLeft >= maxScroll - 1;
+      if ((wantsRight && atEnd) || (!wantsRight && atStart)) return;
+
+      event.preventDefault();
+      scroller.scrollBy({ left: event.deltaY, behavior: "auto" });
+    };
+
+    scroller.addEventListener("wheel", handleWheel, { passive: false });
+    return () => scroller.removeEventListener("wheel", handleWheel);
+  }, []);
 
   return (
     <div className="relative">
       <div
         ref={scrollerRef}
-        onWheel={handleWheel}
         className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-[var(--gutter)] pb-4 md:gap-8"
       >
         {projects.map((project, index) => (

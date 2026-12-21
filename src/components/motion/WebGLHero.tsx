@@ -24,11 +24,19 @@ export function WebGLHero() {
       const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
       camera.position.set(0, 0, 9);
 
-      const renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: "high-performance",
-      });
+      let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+          powerPreference: "high-performance",
+        });
+      } catch (error) {
+        // WebGL unavailable (old GPU, disabled hardware acceleration, some
+        // privacy browsers). The hero still renders fine without the scene.
+        console.warn("WebGLHero: WebGL unavailable, skipping 3D scene", error);
+        return;
+      }
       renderer.setSize(width, height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       container.appendChild(renderer.domElement);

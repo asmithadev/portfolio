@@ -23,6 +23,7 @@ export function Preloader() {
     const start = performance.now();
     const duration = 2050;
     let raf = 0;
+    let finishTimer: ReturnType<typeof setTimeout> | undefined;
 
     const tick = (now: number) => {
       const elapsed = now - start;
@@ -33,7 +34,7 @@ export function Preloader() {
         raf = requestAnimationFrame(tick);
       } else {
         sessionStorage.setItem("ashh-intro-seen", "1");
-        setTimeout(() => {
+        finishTimer = setTimeout(() => {
           document.documentElement.classList.remove("intro-locked");
           setDone(true);
         }, 420);
@@ -45,7 +46,10 @@ export function Preloader() {
 
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(finishTimer);
       unsub();
+      // Never leave the page scroll-locked if we unmount mid-intro.
+      document.documentElement.classList.remove("intro-locked");
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

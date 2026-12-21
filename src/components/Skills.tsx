@@ -113,17 +113,23 @@ export function Skills() {
                   })`,
                 }}
               >
+                {/* Drag lives on a wrapper: the CSS marquee animation owns the inner
+                    element's transform and would otherwise override the drag offset. */}
                 <motion.div
                   drag="x"
                   dragElastic={0.08}
                   dragMomentum
                   whileDrag={{ scale: 1.012 }}
-                  className={`marquee-accelerate flex gap-2.5 pr-2.5 will-change-transform md:gap-4 md:pr-4 ${animation}`}
-                  style={{ animationDelay: `${index * -5}s` }}
+                  className="will-change-transform"
                 >
-                  {repeated.map((item, itemIndex) => (
-                    <StackPill key={`${item}-${itemIndex}`} label={item} />
-                  ))}
+                  <div
+                    className={`marquee-accelerate flex gap-2.5 pr-2.5 will-change-transform md:gap-4 md:pr-4 ${animation}`}
+                    style={{ animationDelay: `${index * -5}s` }}
+                  >
+                    {repeated.map((item, itemIndex) => (
+                      <StackPill key={`${item}-${itemIndex}`} label={item} />
+                    ))}
+                  </div>
                 </motion.div>
               </div>
             );

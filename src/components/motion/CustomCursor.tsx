@@ -59,7 +59,7 @@ export function CustomCursor() {
   };
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[999] hidden md:block">
+    <div className="pointer-events-none fixed inset-0 z-[999]">
       <motion.div
         style={{ x: dotX, y: dotY }}
         className="fixed left-0 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground"
